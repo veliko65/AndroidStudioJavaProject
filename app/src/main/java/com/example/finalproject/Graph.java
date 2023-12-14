@@ -12,7 +12,7 @@ import android.graphics.Color;
 
 /**
  * Class that represents a graph data structure.
- * This class is responsible for creating and managing a graph, and visualizing the graph using BFS or DFS algorithms.
+ * This class is responsible for creating and managing a graph, and visualizing the graph using BFS and DFS algorithms.
  */
 public class Graph {
 

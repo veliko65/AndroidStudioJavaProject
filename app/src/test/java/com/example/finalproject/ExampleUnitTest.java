@@ -31,13 +31,24 @@ public class ExampleUnitTest{
             assertTrue(graph.getNeighbors(vertex2).contains(vertex1));
         }
 
+        @Test
+        public void testGraphCreation() {
 
+            Graph graph = new Graph();
 
+            Vertex v1 = new Vertex(100, 100);
+            Vertex v2 = new Vertex(250, 200);
+            Vertex v3 = new Vertex(300, 350);
 
+            graph.addVertex(v1);
+            graph.addVertex(v2);
+            graph.addVertex(v3);
 
+            graph.addEdge(v1, v2);
+            graph.addEdge(v2, v3);
 
-
-
-
+            assertEquals(3, graph.getVertices().size());
+            assertEquals(2, graph.getEdges().size());
+        }
 
     }

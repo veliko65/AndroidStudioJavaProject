@@ -1,5 +1,8 @@
 package com.example.finalproject;
-
+/**
+ * Interface that represents a graph view.
+ * The interface provides methods for drawing nodes, edges, circles, and lines on a graph view.
+ */
 public interface GraphView {
     void drawNode(Vertex vertex);
     void drawEdge(Vertex source, Vertex destination);

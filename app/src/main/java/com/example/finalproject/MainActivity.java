@@ -12,10 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class MainActivity extends AppCompatActivity implements GraphView {
 
     private GraphView graphView;
-
     private Graph graph;
-
-
 
     /**
      * This is responsible for initializing the graph and the graph view.
