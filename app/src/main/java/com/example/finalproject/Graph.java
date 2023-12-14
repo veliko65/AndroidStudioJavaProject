@@ -10,8 +10,6 @@ import java.util.Set;
 import java.util.Stack;
 import android.graphics.Color;
 
-
-
 public class Graph {
 
     private HashMap<Vertex, LinkedList<Vertex>> adjacencyList;
@@ -135,9 +133,7 @@ public class Graph {
                     visited.add(current);
                     System.out.println("Visiting vertex: " + current);
                     current.setColor(Color.GREEN);
-
                     graphView.drawNode(current);
-
 
                     for (Vertex neighbor : getNeighbors(current)) {
                         if (!visited.contains(neighbor)) {
@@ -146,7 +142,6 @@ public class Graph {
                     }
                 }
             }
-
             System.out.println("Final Graph State - Vertices: " + vertices + ", Edges: " + edges);
 
         } else {
