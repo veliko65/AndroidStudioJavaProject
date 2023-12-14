@@ -10,12 +10,21 @@ import java.util.Set;
 import java.util.Stack;
 import android.graphics.Color;
 
+/**
+ * Class that represents a graph data structure.
+ * This class is responsible for creating and managing a graph, and visualizing the graph using BFS or DFS algorithms.
+ */
 public class Graph {
 
     private HashMap<Vertex, LinkedList<Vertex>> adjacencyList;
     private List<Vertex> vertices;
     private List<Edge> edges;
 
+    /**
+     * Constructs a new Graph.
+     * The constructor is called when a new Graph is created
+     * It initializes the adjacency list, vertices, and edges of the graph.
+     */
     public Graph() {
         adjacencyList = new HashMap<>();
         vertices = new ArrayList<>();
@@ -43,7 +52,9 @@ public class Graph {
             edges.add(edge);
         }
     }
-
+    /**
+     * Creates a manual graph with predetirmined vertexes created by the user.
+     */
     public void createManualGraph() {
         System.out.println("Creating Manual Graph");
 
@@ -79,11 +90,15 @@ public class Graph {
     }
 
 
-
+    /**
+     * Performs the BFS traversal so it can be visually interpreted by the UI.
+     * It performs BFS on the graph and draws each visited vertex on the graph view.
+     * @param graphView the graph view on which the graph is visualized
+     */
     public void visualizeBFS(GraphView graphView) {
         Queue<Vertex> queue = new LinkedList<>();
         Set<Vertex> visited = new HashSet<>();
-
+        //logcat print statements
         System.out.println("Initial Graph State - Vertices: " + vertices + ", Edges: " + edges);
 
         if (!vertices.isEmpty()) {
@@ -91,7 +106,6 @@ public class Graph {
 
             queue.add(startVertex);
             graphView.drawNode(startVertex);
-
 
             while (!queue.isEmpty()) {
                 Vertex current = queue.poll();
@@ -108,12 +122,17 @@ public class Graph {
                     }
                 }
             }
+            //logcat print statements
             System.out.println("Final Graph State - Vertices: " + vertices + ", Edges: " + edges);
         } else {
             System.out.println("The graph is empty.");
         }
     }
-
+    /**
+     * Performs the DFS traversal so it can be visually interpreted by the UI.
+     * It performs DFS on the graph and draws each visited vertex on the graph view.
+     * @param graphView the graph view on which the graph is visualized
+     */
     public void visualizeDFS(GraphView graphView) {
         Stack<Vertex> stack = new Stack<>();
         Set<Vertex> visited = new HashSet<>();
@@ -125,7 +144,6 @@ public class Graph {
 
             stack.push(startVertex);
             graphView.drawNode(startVertex);
-
 
             while (!stack.isEmpty()) {
                 Vertex current = stack.pop();
@@ -142,15 +160,20 @@ public class Graph {
                     }
                 }
             }
+            //logcat print statements
             System.out.println("Final Graph State - Vertices: " + vertices + ", Edges: " + edges);
 
         } else {
             System.out.println("The graph is empty.");
         }
     }
-
+    /**
+     * Gets the neighbors of a vertex.
+     * It returns the LinkedList of neighbors of the vertex in the adjacency list.
+     * @param v the vertex
+     * @return the neighbors of the vertex
+     */
     public LinkedList<Vertex> getNeighbors(Vertex v) {
         return adjacencyList.get(v);
     }
-
 }

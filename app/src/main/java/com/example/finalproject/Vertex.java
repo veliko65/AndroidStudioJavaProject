@@ -22,7 +22,7 @@ public class Vertex {
     /**
      *
      * @return GetX returns the X coordinate of the vertex
-     * @return GetY retursn the Y cordinate of the vertex
+     * @return GetY returns the Y coordinate of the vertex
      */
     public float getX() {
         return x;
