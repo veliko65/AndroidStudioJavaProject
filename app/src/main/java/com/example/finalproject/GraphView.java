@@ -1,7 +1,5 @@
 package com.example.finalproject;
 
-import android.graphics.Canvas;
-
 public interface GraphView {
     void drawNode(Vertex vertex);
     void drawEdge(Vertex source, Vertex destination);

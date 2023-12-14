@@ -8,6 +8,9 @@ import java.util.HashSet;
 import java.util.Queue;
 import java.util.Set;
 import java.util.Stack;
+import android.graphics.Color;
+
+
 
 public class Graph {
 
@@ -97,6 +100,8 @@ public class Graph {
                 if (!visited.contains(current)) {
                     visited.add(current);
                     System.out.println("Visiting vertex: " + current);
+                    current.setColor(Color.GREEN);
+                    graphView.drawNode(current);
 
                     for (Vertex neighbor : getNeighbors(current)) {
                         if (!visited.contains(neighbor)) {
@@ -105,9 +110,7 @@ public class Graph {
                     }
                 }
             }
-
             System.out.println("Final Graph State - Vertices: " + vertices + ", Edges: " + edges);
-
         } else {
             System.out.println("The graph is empty.");
         }
@@ -131,6 +134,10 @@ public class Graph {
                 if (!visited.contains(current)) {
                     visited.add(current);
                     System.out.println("Visiting vertex: " + current);
+                    current.setColor(Color.GREEN);
+
+                    graphView.drawNode(current);
+
 
                     for (Vertex neighbor : getNeighbors(current)) {
                         if (!visited.contains(neighbor)) {

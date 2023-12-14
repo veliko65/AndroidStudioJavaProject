@@ -31,7 +31,7 @@ public class GraphView2 extends View implements GraphView {
         float x = vertex.getX();
         float y = vertex.getY();
         float radius = 50;
-        int color = Color.BLUE;
+        int color = vertex.getColor();
         drawCircle(x, y, radius, color);
     }
 
